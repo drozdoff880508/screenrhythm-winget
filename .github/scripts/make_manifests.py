@@ -12,7 +12,7 @@ url = f"https://screenrhythm.com/screenrhythm-setup-{version}.exe"
 pid = "ScreenRhythm.ScreenRhythm"
 product_code = "{B7E4D2A1-6C3F-4F8E-9A21-5D7C3B9E2F14}_is1"
 
-installer = f"""# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+installer = f"""# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 PackageIdentifier: {pid}
 PackageVersion: {version}
 Installers:
@@ -25,10 +25,10 @@ Installers:
       SilentWithProgress: /SILENT
     ProductCode: '{product_code}'
 ManifestType: installer
-ManifestVersion: 1.6.0
+ManifestVersion: 1.28.0
 """
 
-locale = f"""# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+locale = f"""# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
 PackageIdentifier: {pid}
 PackageVersion: {version}
 PackageLocale: en-US
@@ -54,14 +54,15 @@ Tags:
   - digital-wellbeing
   - windows
 ManifestType: defaultLocale
-ManifestVersion: 1.6.0
+ManifestVersion: 1.28.0
 """
 
-ver = f"""# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.6.0.schema.json
+ver = f"""# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.28.0.schema.json
 PackageIdentifier: {pid}
 PackageVersion: {version}
+DefaultLocale: en-US
 ManifestType: version
-ManifestVersion: 1.6.0
+ManifestVersion: 1.28.0
 """
 
 (out / f"{pid}.installer.yaml").write_text(installer, encoding="utf-8")
