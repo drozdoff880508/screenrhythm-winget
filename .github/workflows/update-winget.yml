@@ -51,12 +51,16 @@ jobs:
           cd fork
           BR="screenrhythm-${VERSION}"
           git checkout -B "$BR"
-          DEST="manifests/s/S/ScreenRhythm.ScreenRhythm/${VERSION}"
+          # winget layout: manifests/<first letter>/<publisher>/<package>/<version>.
+          # "ScreenRhythm.ScreenRhythm" -> s/ScreenRhythm/ScreenRhythm (an extra
+          # "S" folder here made PR #497303 fail manifest validation).
+          DEST="manifests/s/ScreenRhythm/ScreenRhythm/${VERSION}"
           mkdir -p "$DEST"
           cp ../out/*.yaml "$DEST/"
           git add .
           git commit -m "Add ScreenRhythm.ScreenRhythm version ${VERSION}"
           git push --force origin "$BR"
+          sed "s/{{VERSION}}/${VERSION}/g" ../.github/pr-body.md > /tmp/pr-body.md
           gh pr create --repo microsoft/winget-pkgs \
             --head "${OWNER}:${BR}" \
             --title "New version: ScreenRhythm.ScreenRhythm ${VERSION}" \
